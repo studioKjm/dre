@@ -127,7 +127,7 @@ export function createServices(opts: ServiceOptions = {}) {
     priceHistory,
     jobs,
     structuredData,
-    company: new CompanyAnalyzer(pricing, terms, techstack, adlibrary),
+    company: new CompanyAnalyzer(pricing, terms, techstack, adlibrary, structuredData),
     reports: new ReportService(store),
     /** 저장된 리포트 디렉터리와 정답표 디렉터리를 비교한다. */
     async evalDirs(reportsPath: string, goldPath: string): Promise<EvalResult> {

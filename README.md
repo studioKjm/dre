@@ -31,7 +31,7 @@ Options:
 
 | Tool | What it does | Blocking resistance |
 |---|---|---|
-| `analyze_company` | pricing + terms + tech stack + ads in one call, from just a domain | — |
+| `analyze_company` | pricing + terms + tech stack + ads + structured data in one call, from just a domain | — |
 | `collect_pricing` | plan/price text; auto-discovers the pricing page from a home URL | archive.org fallback on bot blocks |
 | `collect_terms` | billing/refund passages, following same- and cross-origin links | medium |
 | `collect_appstore` | iOS/Play in-app purchase listings | high |

@@ -106,9 +106,9 @@ export function createDreServer(services: ToolServices): McpServer {
   server.registerTool(
     "analyze_company",
     {
-      title: "Analyze a company by domain (pricing + terms + tech stack + ad library)",
+      title: "Analyze a company by domain (pricing + terms + tech stack + ad library + structured data)",
       description:
-        "Given just a bare domain (e.g. 'notion.com'), runs collect_pricing, collect_terms, collect_techstack, and collect_ad_library against it in one call, so you don't have to hunt down each exact sub-page URL yourself first (collect_pricing already follows a same-origin 'pricing/plans' link from the home page automatically). Each of the four results is reported independently as {ok:true, result} or {ok:false, error} — one failing (e.g. terms blocked by robots.txt) does not hide the others. This does not cover App Store/Play Store (use collect_appstore separately with the actual store URL, which can't be derived from a domain alone)." +
+        "Given just a bare domain (e.g. 'notion.com'), runs collect_pricing, collect_terms, collect_techstack, collect_ad_library, and collect_structured_data against it in one call, so you don't have to hunt down each exact sub-page URL yourself first (collect_pricing already follows a same-origin 'pricing/plans' link from the home page automatically). Each of the five results is reported independently as {ok:true, result} or {ok:false, error} — one failing (e.g. terms blocked by robots.txt) does not hide the others. This does not cover App Store/Play Store (use collect_appstore separately with the actual store URL, which can't be derived from a domain alone)." +
         FALLBACK,
       inputSchema: adLibraryInput,
     },

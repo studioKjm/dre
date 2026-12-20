@@ -28,6 +28,7 @@ const fake: ToolServices = {
       terms: { ok: true, result: empty },
       techstack: { ok: true, result: empty },
       adlibrary: { ok: true, result: empty },
+      structuredData: { ok: true, result: empty },
     }),
   },
   edgar: { collect: async () => ({ ...empty, items: [{ concept: "Revenues", valueUsd: 1000, fiscalYear: 2025, form: "10-K", periodEnd: "2025-12-31" }] }) },

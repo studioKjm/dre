@@ -966,3 +966,26 @@
     11개→12개. analyze_company에 다섯 번째 병렬 호출로 포함시키는 것과 AggregateRating
     등 다른 schema.org 타입 지원은 seed의 non_goals/future로 명시적으로 범위 밖에
     남겨뒀다 — 다음 라운드로 미룬다.
+
+- id: ADR-033
+  title: "analyze_company에 collect_structured_data를 다섯 번째 병렬 호출로 포함"
+  status: adopted
+  date: 2026-12-20
+  stacks: [nodejs, typescript]
+  context: |
+    ADR-032(seed-structured-data-v1.yaml)에서 analyze_company 통합은 "범위 밖, 별도
+    라운드"로 명시적으로 미뤄뒀다. 설계가 이미 끝난 기계적 작업(기존 CompanyAnalyzer의
+    Promise.all에 한 줄 추가)이라 새 /interview~/decompose 사이클 없이 바로 구현했다.
+  decision: |
+    CompanyAnalyzer 생성자에 StructuredDataCollector를 다섯 번째 인자로 추가하고,
+    analyze()의 Promise.all에 settle(this.structuredData.collect(home))을 더해
+    CompanySnapshot에 structuredData: Outcome<StructuredFact> 필드를 추가했다. 다른
+    네 수집기와 똑같이 독립적으로 성공/실패를 보고한다(하나가 막혀도 나머지에 영향
+    없음, 기존 원칙 그대로). packages/app/src/services.ts와 analyze_company 도구
+    설명(packages/mcp/src/server.ts) 문구도 다섯 개로 갱신했다.
+  consequence: |
+    stripe.com 실측 재확인: analyze_company 결과에 structuredData.ok=true,
+    Organization(name:"Stripe") 포함. 테스트 갱신(company-analyzer.test.ts 3개,
+    server.test.ts 1개) — 전체 209개 그대로 통과(신규 테스트 추가가 아니라 기존
+    테스트들이 다섯 번째 필드를 포함하도록 갱신됐을 뿐). AggregateRating 등 다른
+    schema.org 타입 지원은 여전히 범위 밖.

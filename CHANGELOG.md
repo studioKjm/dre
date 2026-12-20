@@ -15,6 +15,8 @@ new entries land under a version heading (see `docs/adr.yaml` ADR-011 for the pu
   from mutation, or a cheaper test runner) before this is worth attempting again
 
 ### Added
+- `analyze_company` now also calls `collect_structured_data` as a fifth parallel collector
+  (deferred from the original `collect_structured_data` round as future work — see ADR-032/033)
 - `collect_structured_data`: reads schema.org `Organization`/`Product` JSON-LD
   (`<script type="application/ld+json">`) that sites already embed for SEO — employee-count
   range, founding date, industry, and an independent price/currency/availability check against
